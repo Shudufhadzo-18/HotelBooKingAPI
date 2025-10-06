@@ -55,11 +55,6 @@ HotelBookingAPI/
 └── appsettings.json
 
 
-
-Open your browser and go to:
-
-👉 https://localhost:7015/swagger
-
 You’ll see the full list of endpoints in Swagger UI.
 
 📡 Example API Endpoints
