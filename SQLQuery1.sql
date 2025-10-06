@@ -1,0 +1,28 @@
+﻿CREATE DATABASE HotelBookingDB;
+GO
+
+USE HotelBookingDB;
+
+CREATE TABLE Hotels (
+    Id INT PRIMARY KEY IDENTITY,
+    Name NVARCHAR(100) NOT NULL,
+    Location NVARCHAR(100) NOT NULL,
+    Description NVARCHAR(MAX),
+    Rating DECIMAL(3,1)
+);
+
+CREATE TABLE Rooms (
+    Id INT PRIMARY KEY IDENTITY,
+    HotelId INT NOT NULL FOREIGN KEY REFERENCES Hotels(Id),
+    RoomNumber NVARCHAR(50) NOT NULL,
+    Price DECIMAL(10,2) NOT NULL,
+    IsAvailable BIT NOT NULL
+);
+
+CREATE TABLE Bookings (
+    Id INT PRIMARY KEY IDENTITY,
+    RoomId INT NOT NULL FOREIGN KEY REFERENCES Rooms(Id),
+    GuestName NVARCHAR(100) NOT NULL,
+    CheckInDate DATE NOT NULL,
+    CheckOutDate DATE NOT NULL
+);
